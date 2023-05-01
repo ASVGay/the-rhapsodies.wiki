@@ -1,0 +1,15 @@
+https://github.com/ASVGay/the-rhapsodies/pull/56  
+_This PR will set up Cypress with [cypress-firebase](https://github.com/prescottprue/cypress-firebase/) for E2E or component testing._ 
+
+- Use cy:open to run the tests in the GUI and cy:run to run the tests in your CLI.
+- Before starting Cypress make sure to have done the following:
+
+1. Go to Authentication page of the Firebase Console and select an existing user to use as the testing account or create a new user. This will be the account which you use to login while running tests.
+2. Get the UID of the account you have selected and add it to your .env file with the name TEST_UID
+3. Generate and download a service account as described in [the firebase-admin setup documentation](https://firebase.google.com/docs/admin/setup#initialize-sdk). Save this to a local file called serviceAccount.json to the root folder. Make sure YOU DO NOT COMMIT THIS FILE (it is already in the .gitignore.
+
+You can now use the following commands in your tests:
+https://github.com/prescottprue/cypress-firebase/#docs
+
+
+**Packages that will be installed:** cypress, cypress-firebase, dotenv.
