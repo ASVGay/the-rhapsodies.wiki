@@ -6,7 +6,9 @@ _This PR will set up Cypress with [cypress-firebase](https://github.com/prescott
 
 1. Go to Authentication page of the Firebase Console and select an existing user to use as the testing account or create a new user. This will be the account which you use to login while running tests.
 2. Get the UID of the account you have selected and add it to your .env file with the name TEST_UID
-3. Generate and download a service account as described in [the firebase-admin setup documentation](https://firebase.google.com/docs/admin/setup#initialize-sdk). Save this to a local file called serviceAccount.json. Make sure YOU DO NOT COMMIT THIS FILE (it is already in the .gitignore). Then set an environment variable name GOOGLE_APPLICATION_CREDENTIALS with the value being the complete path to the serviceAccount.json
+3. Insert the email and password of this account to your cypress.env.json file with the names user_email, and user_password.
+4. Insert the email and password of an account with the additional user property of isFirstLogin to true to the cypress.env.json file with the names user_first_time_email and user_first_time_password.
+5. Generate and download a service account as described in [the firebase-admin setup documentation](https://firebase.google.com/docs/admin/setup#initialize-sdk). Save this to a local file called serviceAccount.json. Make sure YOU DO NOT COMMIT THIS FILE (it is already in the .gitignore). Then set an environment variable name GOOGLE_APPLICATION_CREDENTIALS with the value being the complete path to the serviceAccount.json
 
 You can now use the following commands in your tests:
 https://github.com/prescottprue/cypress-firebase/#docs
