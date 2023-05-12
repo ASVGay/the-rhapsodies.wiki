@@ -4,4 +4,4 @@
 
 ### Generating TypeScript types
 * Run `supabase gen types typescript --local > src/types/database.types.ts`
-* Change the file encoding from `UTF-16LE`to `UTF-8`(because of https://github.com/supabase/supabase/issues/9215)
+* Change the file encoding from `UTF-16LE` to `UTF-8` (because of https://github.com/supabase/supabase/issues/9215)
