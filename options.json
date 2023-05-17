@@ -2,7 +2,7 @@
   "menu": {
     "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
     "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
-    "category-1": "![The Rhapsodies Logo](/images/logo.png)\n\n{{{subitems}}}\n"
+    "category-1": "[[/images/logo.png|The Rhapsodies Logo]]\n\n{{{subitems}}}\n"
   },
   "rules": {
     "exclude": [],
