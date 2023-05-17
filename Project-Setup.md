@@ -1,23 +1,130 @@
+> Icons for the instruments are provided by [Icons8](https://icons8.com)
+
+# Supabase
+
+We are using Supabase in this project. It provides the database, authentication and plans to provide functionality
+through edge functions for push notifications as well. On this page you can find out more about how to develop with
+Supabase in this project.
+
+> ### Links
+> * [Supabase Dashboard](https://app.supabase.com/)
+> * [Supabase JavaScript Docs](https://supabase.com/docs/reference/javascript/)
+> * [Supabase CLI Docs](https://supabase.com/docs/reference/cli/global-flags)
+> * [Supabase Docs](https://supabase.com/docs)
+
+<details>
+
+<summary>  The Dashboard </summary>
+
+<sub>_We currently only have one 'dev' environment for Supabase but are planning on creating another one for '
+prod'._</sub>
+
+The Supabase dashboard has lots of functionality. Here are some of the most important ones but feel free explore it
+yourself.
+
+* **Table editor**  
+  Quickly view and edit data in the tables of the Database.
+* **SQL editor**  
+  Run PostgreSQL queries on the tables.
+* **Databases**  
+  View all tables, triggers, functions & more.
+* **Authentication**  
+  View all users & table policies.
+* **Storage**  
+  View stored files.
+* **Project Settings**  
+  View billing (Usage is mostly interesting to us) & all kinds of settings for the API, auth & database.
+
+</details>
+
+<details>
+
+<summary> Working locally with Supabase </summary>
+
+We're using the free tier of Supabase. This has some [limits](https://supabase.com/pricing) so while developing locally
+it is smart to use the [Supabase CLI](https://supabase.com/docs/reference/cli).   
+The CLI provides tool to run Supabase locally and manage database migrations. It also has tools to generate TypeScript
+types directly from the database schema.
+
+### Setting up Supabase locally
+
+> **Important**: You must have Docker installed and running to start up Supabase locally.
+
+> More info on working locally can be found [here](https://supabase.com/docs/guides/getting-started/local-development).
+> More info on managing environments can be found [here](https://supabase.com/docs/guides/cli/managing-environments).
+</sub>
+
+
+<sub>
+
+> The Supabase CLI has already been downloaded and initialized. Just run npm install and you should be able to
+> follow along with these steps.
+
+</sub>
+Run the following commands in your terminal to set up supabase locally.
+
+1. Run `supabase login` to login to Supabase. Provide the [access token](https://app.supabase.com/account/tokens) you
+   have created.
+2. Run `supabase link --project-ref $PROJECT_ID`. Replace `$PROJECT_ID` with the project id. You can find it in the
+   [Dashboard](https://app.supabase.com/) settings.
+3. Run the following command to update your local schema with the one
+   online: [`supabase db remote commit`](https://supabase.com/docs/reference/cli/supabase-db-remote-commit). This will
+   create a new migration. Migrations are applied every time your local database starts. They contain information about
+   how
+   the tables should be created.
+4. You can now run `supabase start` to start up Supabase. In the terminal you will find information containing the link
+   to your local dashboard (studio), your local Supabase URL & Supabase anon key.
+
+You can run `supabase stop` to stop the Supabase instance.
+
+### Pushing your changes to the dev Supabase
+
+Information on creating a new migration from your local database can be
+found [here](https://supabase.com/docs/guides/cli/managing-environments#create-a-new-migration).
+
+</details>
+
+<details>
+
+<summary> Supabase in code </summary>
+
+* Check [this](https://supabase.com/docs/guides/auth/auth-helpers/nextjs) to find out how to access the Supabase client
+  in your code. The client is used to make calls to Supabase.
+* Check the [docs](https://supabase.com/docs/reference/javascript/) to find out what you can do with this client.
+
+> For [row level security](https://supabase.com/docs/learn/auth-deep-dive/auth-row-level-security) to work properly when
+> fetching data client-side, you need to make sure to use the supabaseClient from the useSupabaseClient hook and only
+> run
+> your query once the user is defined client-side in the useUser()
+> hook. [[source]](https://supabase.com/docs/guides/auth/auth-helpers/nextjs#browser-client)
+
+<details>
+<summary> Generating TypeScript types </summary>
+
+* Run `supabase gen types typescript --local > src/types/database.ts` to create types of your local Supabase instance.
+* Change the file encoding from `UTF-16LE` to `UTF-8` (because of https://github.com/supabase/supabase/issues/9215)
+* To make it easier to call these types, you can create another type for it. Check `src/types/database-types.ts` on how
+  I've done this. An explanation for this can be
+  found [here](https://www.ziadmtl.dev/blog/using-supabase-with-typescript).
+
+</details>
+
+# Set up Cypress
+
+- Use cy:open to run the tests in the GUI and cy:run to run the tests in your CLI.
+- Before starting Cypress make sure to have done the following:
+    - Run the project locally using either `npm run dev` or `npm run start`.
+    - Populated your env files with the necessary Cypress environment variables.   
+      _You can check the doppler to find out more about the purpose of some of these variables._
+    - Have your Supabase instance running and make sure that your Cypress variables point to it.
+
+</details>
+
+# Other
+
 <details>
 <summary>Environment Variables</summary>  
-
-```env
-# Set to false if you want to enable the PWA while developing locally
-# NOTE: this should not be disabled in other environments
-NEXT_PUBLIC_DISABLE_PWA=true
-# URL of your Supabase instance (start up supabase locally if you're making changes to the database)
-NEXT_PUBLIC_SUPABASE_URL=
-# Anon key of your Supabase instance (can be retrieved from either your terminal where you've started your Supabase
-# instance or through the settings on Supabase)
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-# Tells Cypress where the website is hosted
-CYPRESS_BASE_URL=http://127.0.0.1:3000
-# How long Cypress should wait for action before failing a test
-CYPRESS_TIMEOUT_SECONDS=12
-# The number of test retires when running `cypress run`
-CYPRESS_RETRY_MODE_RUN=2
-```
-
+Check the doppler.
 </details>
 
 <details>
@@ -77,47 +184,3 @@ CYPRESS_RETRY_MODE_RUN=2
 * typescript
 
 </details>
-
-
-https://github.com/ASVGay/the-rhapsodies/pull/56  
-_This PR will set up Cypress with [cypress-firebase](https://github.com/prescottprue/cypress-firebase/) for E2E or
-component testing._
-
-- Use cy:open to run the tests in the GUI and cy:run to run the tests in your CLI.
-- Before starting Cypress make sure to have done the following:
-
-1. Go to Authentication page of the Firebase Console and select an existing user to use as the testing account or create
-   a new user. This will be the account which you use to login while running tests.
-2. Get the UID of the account you have selected and add it to your .env file with the name TEST_UID
-3. Insert the email and password of this account to your cypress.env.json file with the names user_email, and
-   user_password.
-4. Insert the email and password of an account with the additional user property of isFirstLogin to true to the
-   cypress.env.json file with the names user_first_time_email and user_first_time_password.
-5. Generate and download a service account as described
-   in [the firebase-admin setup documentation](https://firebase.google.com/docs/admin/setup#initialize-sdk). Save this
-   to a local file called serviceAccount.json. Make sure YOU DO NOT COMMIT THIS FILE (it is already in the .gitignore).
-   Then set an environment variable name GOOGLE_APPLICATION_CREDENTIALS with the value being the complete path to the
-   serviceAccount.json
-
-You can now use the following commands in your tests:
-https://github.com/prescottprue/cypress-firebase/#docs
-
-**Packages that will be installed:** cypress, cypress-firebase, dotenv.
-
-### Links
-
-* [Set up Supabase CLI](https://supabase.com/docs/guides/cli/managing-environments)   
-  Note: You must have docker installed and running.
-* [Auth helpers for Next.js](https://supabase.com/docs/guides/auth/auth-helpers/nextjs)
-
-### Generating TypeScript types
-
-* Run `supabase gen types typescript --local > src/types/database.types.ts`
-* Change the file encoding from `UTF-16LE` to `UTF-8` (because of https://github.com/supabase/supabase/issues/9215)
-
-### Supabase client
-
-For [row level security](https://supabase.com/docs/learn/auth-deep-dive/auth-row-level-security) to work properly when
-fetching data client-side, you need to make sure to use the supabaseClient from the useSupabaseClient hook and only run
-your query once the user is defined client-side in the useUser()
-hook. [[source]](https://supabase.com/docs/guides/auth/auth-helpers/nextjs#browser-client)

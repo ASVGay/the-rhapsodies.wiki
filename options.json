@@ -8,12 +8,10 @@
     "exclude": [],
     "order": [
       "Home.md",
-      "Feedback.md",
-      "Self-assesment-form-sprint-1.md",
-      "Packages-used.md",
-      "Environment-variables.md",
-      "Set-up-Cypress.md",
-      "Supabase.md"
+      "Git-Commit-Conventions.md",
+      "Project-Setup.md",
+      "School_Feedback-on-Sprint-Reviews.md",
+      "School_Self-Assessment-Form_Sprint-1.md"
     ]
   },
   "separator": "_",
