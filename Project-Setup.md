@@ -1,3 +1,83 @@
+<details>
+<summary>Environment Variables</summary>
+```env
+# Set to false if you want to enable the PWA while developing locally
+# NOTE: this should not be disabled in other environments
+NEXT_PUBLIC_DISABLE_PWA=true
+# URL of your Supabase instance (start up supabase locally if you're making changes to the database)
+NEXT_PUBLIC_SUPABASE_URL=
+# Anon key of your Supabase instance (can be retrieved from either your terminal where you've started your Supabase
+# instance or through the settings on Supabase)
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+# Tells Cypress where the website is hosted
+CYPRESS_BASE_URL=http://127.0.0.1:3000
+# How long Cypress should wait for action before failing a test
+CYPRESS_TIMEOUT_SECONDS=12
+# The number of test retires when running `cypress run`
+CYPRESS_RETRY_MODE_RUN=2
+```
+</details>
+
+<details>
+<summary>NPM Packages</summary>
+* firebase
+* next-pwa
+* @heroicons/react
+* sharp (for next.js image optimization)
+* react-hook-form
+* date-fns to format Date object
+* superjson to allow Date objects to be passed to getStaticProps
+
+**Supabase**
+
+* supabase
+* @supabase/supabase-js
+* @supabase/auth-helpers-nextjs
+* @supabase/auth-helpers-react
+
+**Jest**
+
+* jest
+* ts-jest
+
+**Prettier**
+
+* eslint-config-prettier
+* husky (for pre-commit hook)
+* lint-staged (to run linters against staged files)
+* prettier
+* prettier-plugin-tailwindcss
+
+**Cypress**
+
+* cypress
+* cypress-firebase
+    * esbuild (fixes the following bug: https://github.com/prescottprue/cypress-firebase/issues/788)
+* dotenv (Required for retrieving environment variables in Cypress config)
+
+**Redux**
+
+* @reduxjs/toolkit
+* next-redux-wrapper
+* react-redux
+
+**_Initial packages_**
+
+* @types/node
+* @types/react
+* @types/react-dom
+* autoprefixer
+* eslint
+* eslint-config-next
+* next
+* postcss
+* react
+* react-dom
+* typescript
+
+</details>
+
+
 https://github.com/ASVGay/the-rhapsodies/pull/56  
 _This PR will set up Cypress with [cypress-firebase](https://github.com/prescottprue/cypress-firebase/) for E2E or
 component testing._
