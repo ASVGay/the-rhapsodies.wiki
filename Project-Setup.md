@@ -23,13 +23,13 @@ CYPRESS_RETRY_MODE_RUN=2
 <details>
 <summary>NPM Packages</summary>  
 
-* firebase
+**General**
+
 * next-pwa
 * @heroicons/react
 * sharp (for next.js image optimization)
 * react-hook-form
 * date-fns to format Date object
-* superjson to allow Date objects to be passed to getStaticProps
 
 **Supabase**
 
@@ -54,8 +54,6 @@ CYPRESS_RETRY_MODE_RUN=2
 **Cypress**
 
 * cypress
-* cypress-firebase
-    * esbuild (fixes the following bug: https://github.com/prescottprue/cypress-firebase/issues/788)
 * dotenv (Required for retrieving environment variables in Cypress config)
 
 **Redux**
