@@ -1,5 +1,4 @@
-![The Rhapsodies Logo](/images/logo.png)
-
+[[/images/logo.png|The Rhapsodies Logo]]
   * [Home](./Home)
   * [Feedback](./Feedback)
   * [Self assesment form sprint 1](./Self-assesment-form-sprint-1)
