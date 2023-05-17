@@ -1,0 +1,24 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "![The Rhapsodies Logo](/images/logo.png)\n\n{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [],
+    "order": [
+      "Home.md",
+      "Feedback.md",
+      "Self-assesment-form-sprint-1.md",
+      "Packages-used.md",
+      "Environment-variables.md",
+      "Set-up-Cypress.md",
+      "Supabase.md"
+    ]
+  },
+  "separator": "_",
+  "linkTemplate": "./%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}
