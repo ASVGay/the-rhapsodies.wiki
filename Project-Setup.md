@@ -1,5 +1,6 @@
 <details>
-<summary>Environment Variables</summary>
+<summary>Environment Variables</summary>  
+
 ```env
 # Set to false if you want to enable the PWA while developing locally
 # NOTE: this should not be disabled in other environments
@@ -16,10 +17,12 @@ CYPRESS_TIMEOUT_SECONDS=12
 # The number of test retires when running `cypress run`
 CYPRESS_RETRY_MODE_RUN=2
 ```
+
 </details>
 
 <details>
-<summary>NPM Packages</summary>
+<summary>NPM Packages</summary>  
+
 * firebase
 * next-pwa
 * @heroicons/react
