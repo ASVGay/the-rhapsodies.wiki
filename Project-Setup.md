@@ -66,7 +66,7 @@ Run the following commands in your terminal to set up supabase locally.
 1. Run `supabase login` to login to Supabase. Provide the [access token](https://app.supabase.com/account/tokens) you
    have created.
 2. Run `supabase link --project-ref $PROJECT_ID`. Replace `$PROJECT_ID` with the project id. You can find it in the
-   [Dashboard](https://app.supabase.com/) settings.
+   [Dashboard](https://app.supabase.com/) settings. Then fill in the password. You can retrieve this from doppler in the staging environment.
 3. Run the following command to update your local schema with the one
    online: [`supabase db remote commit`](https://supabase.com/docs/reference/cli/supabase-db-remote-commit). This will
    create a new migration. Migrations are applied every time your local database starts. They contain information about
