@@ -82,6 +82,12 @@ You can run `supabase stop` to stop the Supabase instance.
 Information on creating a new migration from your local database can be
 found [here](https://supabase.com/docs/guides/cli/managing-environments#create-a-new-migration).
 
+### Populating the local database with data
+
+The `supabase/seed.sql` contains PostgreSQL queries that are run after the migrations are applied. This file also
+contains the users for the Cypress tests. Please don't remove this. However, you are free to supply more data in this
+file.
+
 </details>
 
 <details>
@@ -117,6 +123,7 @@ found [here](https://supabase.com/docs/guides/cli/managing-environments#create-a
     - Populated your env files with the necessary Cypress environment variables.   
       _You can check the doppler to find out more about the purpose of some of these variables._
     - Have your Supabase instance running and make sure that your Cypress variables point to it.
+    - Use `supabase db reset` if you have made any changes to the @cypress.com users.
 
 </details>
 
