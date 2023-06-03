@@ -127,6 +127,19 @@ file.
 
 </details>
 
+<details>
+
+<summary> Granting Users the admin claim (JWT) </summary>
+
+* Check [this](https://github.com/supabase-community/supabase-custom-claims#faq) to read more about this topic.
+
+In the Supabase Dashboard, navigate to the SQL editor and write a query with following format: `select set_claim('UUID', 'claims_admin', 'true')`. The UUID is gathered from the Authentication panel. 
+
+After the user logs in (again), admin access exists. 
+
+</details>
+
+
 # Other
 
 <details>
