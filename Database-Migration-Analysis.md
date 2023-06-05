@@ -1,5 +1,3 @@
-# Database Migration Analysis
-
 ## Context
 Prior to using Supabase, we were developing the Rhapsodies app using Firebase’s Firestore and Authentication. After running into annoyances while developing, the team coherently made a call to migrate to an alternative more fitting to the project. The chosen solution ended up being Supabase. This wiki further explains how we got to this resolution by analyzing our options. 
 
@@ -9,13 +7,28 @@ Our reasoning for wanting to migrate had mostly to do with, in our opinion, the 
 For these reasons, we thought it would be worth analyzing whether SQL or NoSQL would better support our project.
 
 ## NoSQL vs SQL
+The biggest impact between NoSQL and SQL for this project was found regarding data consistently and handling relationships efficiently. Where NoSQL starts to lack is when interacting between collections (for SQL; tables).
+NoSQL offers two solutions, copying over the data from doc A into doc B or storing the reference-ID from document B in document A (or vice-versa/both). Both aren’t ideal to us, as explained below.
+
+**NoSQL: Copying Data**
+
+Using Firebase and copying over the data from one document over to another as an attribute, makes fetching a document simple as it takes one single call. However, is rases the question of how to update or delete data. It also makes it very unsure whether all data is consistent. Do we know for sure that the copied data and original data always gets updated/deleted when the other version does? Besides that, does copying over data also bloat documents with duplicate data.
+
+We did use this solution for a bit, but felt quite unsure about it as it seemed prone to inconsistent data and overengineered frontend code trying to safe-keep relations. 
+
+**NoSQL: Storing Reference-IDs**
+
+Then there’s the option of storing reference-IDs in documents. Because there’s no double data, reference-data stays consistent. However, we did notice that Firebase doesn’t delete the reference-ID when the document it refers to gets deleted. Meaning possible errors when fetching data if this isn’t handled properly everywhere in the frontend. 
+
+With this solution, fetching data becomes increasing more complex with every added relationship. Let’s say that a document contains multiple reference-IDs. After fetching the document, a call for every relationship must also be done to fetch all documents referenced in the main document as well. This means more database calls, costing more resources (request-limits and time) and cluttering up the code. It creates an entry point for bugs every time a call happens, instead of one for fetching the desired object at ones. 
+
 ## Why Supabase?
 Because it’s a comparable solution to Firebase. They’re both open source, have a good free-tier option and offer similar services like authentication.
 
 ## Acknowledged Considerations using Supabase
 Before fully deciding, we realized some fair considerations, worth evaluating before moving further. After acknowledging these, we decided to move further with them in mind. 
 
-1.	Migrating takes time and resources, which could be considered potentially wasteful or our limited time, as this is quite a short project. Not only is there the task of migrating, new skills to understand Supabase need to be learned. 
+1.	Migrating takes time and resources, which could be considered potentially wasteful of our limited time, as this is quite a short project. Not only is there the task of migrating, new skills to understand Supabase need to be learned. 
 2.	Supabase isn’t as large of a platform as Firebase, the community is smaller, meaning there is less support available. This could be an inconvenience, because there might be less solutions already shared online for certain problems.
 3.	With SQL, relationship tables are needed (best-practice) between tables that are related, meaning extra tables, whereas collections (NoSQL) don’t have relationship-collections ‘cluttering up’ the database. 
 
