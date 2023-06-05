@@ -25,6 +25,8 @@ With this solution, fetching data becomes increasing more complex with every add
 ## Why Supabase?
 Because it’s a comparable solution to Firebase. They’re both open source, have a good free-tier option and offer similar services like authentication.
 
+Supabase allows us to write and call SQL-functions to add custom claims to JWTs, combining and integrating multiple features seamlessly. e.g., a claim granting specific user-permissions in the frontend, such as converting suggestions to repertoire songs. 
+
 ## Acknowledged Considerations using Supabase
 Before fully deciding, we realized some fair considerations, worth evaluating before moving further. After acknowledging these, we decided to move further with them in mind. 
 
