@@ -28,7 +28,7 @@ Relations between tables is a key strong suit of SQL-databases. With one single 
 
 **Other mentions SQL**
 
-NoSQL isn’t perfect as seen in its lack regarding relationships, but SQL isn’t either. Generally speaking, NoSQL read and write operations are much faster than SQL. Which is definitely an important trade-off to consider. 
+NoSQL isn’t perfect as seen in its lack regarding relationships, but SQL isn’t either. Generally speaking, NoSQL read and write operations are much faster than SQL. Which is definitely an important trade-off to consider. However in this project we haven't been able to detect a difference, as the data-set isn't and won't be that large.
 
 
 ## Why Supabase?
