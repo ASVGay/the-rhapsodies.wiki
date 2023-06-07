@@ -22,6 +22,15 @@ Then there’s the option of storing reference-IDs in documents. Because there�
 
 With this solution, fetching data becomes increasing more complex with every added relationship. Let’s say that a document contains multiple reference-IDs. After fetching the document, a call for every relationship must also be done to fetch all documents referenced in the main document as well. This means more database calls, costing more resources (request-limits and time) and cluttering up the code. It creates an entry point for bugs every time a call happens, instead of one for fetching the desired object at ones. 
 
+**SQL: Relationships**
+
+Relations between tables is a key strong suit of SQL-databases. With one single query we can fetch anything we need, even creating custom data-models on the spot. It is however very important to properly set-up and maintain relationships and create rules on how to extend over CRUD operations between connected tables. 
+
+**Other mentions SQL**
+
+NoSQL isn’t perfect as seen in its lack regarding relationships, but SQL isn’t either. Generally speaking, NoSQL read and write operations are much faster than SQL. Which is definitely an important trade-off to consider. 
+
+
 ## Why Supabase?
 Because it’s a comparable solution to Firebase. They’re both open source, have a good free-tier option and offer similar services like authentication.
 
