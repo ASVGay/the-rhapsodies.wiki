@@ -104,17 +104,6 @@ file.
 > your query once the user is defined client-side in the useUser()
 > hook. [[source]](https://supabase.com/docs/guides/auth/auth-helpers/nextjs#browser-client)
 
-<details>
-<summary> Generating TypeScript types </summary>
-
-* Run `supabase gen types typescript --local > src/types/database.ts` to create types of your local Supabase instance.
-* Change the file encoding from `UTF-16LE` to `UTF-8` (because of https://github.com/supabase/supabase/issues/9215)
-* To make it easier to call these types, you can create another type for it. Check `src/types/database-types.ts` on how
-  I've done this. An explanation for this can be
-  found [here](https://www.ziadmtl.dev/blog/using-supabase-with-typescript).
-
-</details>
-
 # Set up Cypress
 
 - Use cy:open to run the tests in the GUI and cy:run to run the tests in your CLI.
@@ -124,6 +113,17 @@ file.
       _You can check the doppler to find out more about the purpose of some of these variables._
     - Have your Supabase instance running and make sure that your Cypress variables point to it.
     - Use `supabase db reset` if you have made any changes to the @cypress.com users.
+
+</details>
+
+<details>
+<summary> Generating TypeScript types </summary>
+
+* Run `supabase gen types typescript --local > src/types/database.ts` to create types of your local Supabase instance.
+* Change the file encoding from `UTF-16LE` to `UTF-8` (because of https://github.com/supabase/supabase/issues/9215)
+* To make it easier to call these types, you can create another type for it. Check `src/types/database-types.ts` on how
+  I've done this. An explanation for this can be
+  found [here](https://www.ziadmtl.dev/blog/using-supabase-with-typescript).
 
 </details>
 
